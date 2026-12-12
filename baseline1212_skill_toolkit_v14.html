@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f8ff">
+<title>Ivan Adi Prayoga | Operations Portfolio</title>
+<style>
+/* ========== Tokens & base ========== */
+:root{--navy:#081b49;--blue:#0878e8;--muted:#5d6d88;--line:#d6e7fb;--header:78px;--grad:linear-gradient(110deg,#078cf2,#0752b4);--green:#0b7a45}
+*{box-sizing:border-box}
+html, body{height:100%;overflow:hidden}
+body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--navy);background:#f5f9ff}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+h1, h2, h3, h4, p{margin:0}
+/* ========== Header ========== */
+header{position:fixed;inset:0 0 auto 0;z-index:1000;height:var(--header);display:flex;align-items:center;gap:24px;padding:0 clamp(18px,4.5vw,70px);background:rgba(255,255,255,.93);backdrop-filter:blur(14px);border-bottom:1px solid #dbe9fa}
+.brand{display:flex;align-items:center;gap:12px;min-width:270px}
+.logo{font-size:36px;font-weight:950;letter-spacing:-6px;line-height:1;color:transparent;background:linear-gradient(120deg,#073b78,#0878e8,#49c2fa);background-clip:text}
+.brand strong{display:block;font-size:16px;line-height:1.1}
+.brand small{display:block;margin-top:5px;font-size:9px;font-weight:750;letter-spacing:2.3px;color:#405577}
+nav{display:flex;justify-content:center;align-items:center;flex:1;gap:clamp(14px,2.5vw,36px)}
+nav a{position:relative;padding:28px 0 25px;font-size:14px;font-weight:750;white-space:nowrap}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:15px;height:3px;border-radius:9px;background:var(--blue);transform:scaleX(0);transition:.2s}
+nav a.active, nav a:hover{color:var(--blue)}
+nav a.active::after{transform:scaleX(1)}
+.cv{border:0;border-radius:999px;padding:13px 20px;background:var(--grad);color:#fff;font-size:13px;font-weight:800;white-space:nowrap;box-shadow:0 8px 20px #0878e82a}
+.menu{display:none;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#edf6ff;color:#12528d}
+/* ========== Scroll container & pages ========== */
+main{position:relative;height:calc(100dvh - var(--header));margin-top:var(--header);overflow:hidden auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+.page{position:relative;display:flex;flex-direction:column;justify-content:center;width:100%;min-width:0;height:100%;flex:0 0 100%;overflow:hidden;padding:clamp(28px,4vh,48px) clamp(24px,6vw,92px);scroll-snap-align:start;scroll-snap-stop:always}
+.page-inner{width:100%;max-width:1440px;margin:auto}
+.eyebrow{display:flex;align-items:center;gap:11px;color:#14518f;text-transform:uppercase;font-weight:850}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--blue)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:26px}
+.section-head h2{margin-top:8px;font-size:clamp(30px,3.5vw,46px);letter-spacing:-1.5px}
+.section-head p{max-width:510px;color:var(--muted);font-size:14px;line-height:1.6}
+.panel{background:#ffffffdc;border:1px solid var(--line);border-radius:21px;box-shadow:0 12px 32px #174c8010}
+.hint{margin-top:10px;font-size:11px;color:#73839a}
+/* ========== Home ========== */
+.home{background:radial-gradient(ellipse at 78% 42%,#cdeaff 0,transparent 40%),linear-gradient(115deg,#fbfdff,#eaf4ff)}
+.home::before{content:"";position:absolute;right:9%;top:9%;width:30%;height:76%;border-radius:90px;background:linear-gradient(145deg,#45c1ff,#0878e8);transform:skew(-23deg);opacity:.17}
+.home-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px}
+h1{margin:24px 0 12px;font-size:clamp(44px,5.4vw,76px);letter-spacing:-3px;line-height:1.02;color:#091c4c}
+h1 span{color:var(--blue)}
+.role{margin-bottom:17px;font-size:clamp(20px,2.2vw,28px);font-weight:750}
+.lead{max-width:570px;color:var(--muted);font-size:16px;line-height:1.7}
+.btnrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}
+.primary, .secondary{padding:13px 20px;border-radius:999px;font-size:13px;font-weight:800}
+.primary{border:0;background:var(--grad);color:#fff}
+.secondary{border:1.5px solid #173e78;background:#ffffff80;color:#102b59}
+.home-art{position:relative;display:flex;align-items:center;justify-content:center;height:min(570px,68vh);min-height:340px}
+.abstract-person{position:relative;width:min(78%,390px);height:86%;border-radius:48% 48% 22% 22%;background:linear-gradient(145deg,#0c3972,#09224e 70%);box-shadow:0 30px 65px #123c6925}
+.abstract-person::before{content:"";position:absolute;left:29%;top:-16%;width:42%;height:28%;border-radius:48% 48% 43% 43%;background:linear-gradient(145deg,#d6a17f,#f0c3a4);box-shadow:inset -12px -7px 0 #bd866b}
+.abstract-person::after{content:"";position:absolute;left:14%;right:14%;top:24%;height:52%;border-radius:35px;background:linear-gradient(110deg,#102e59,#174b83);transform:skew(-4deg)}
+.art-ribbon{position:absolute;width:85%;height:55%;border:28px solid #1596ef;border-width:28px 28px 0 0;border-radius:0 80px 0 0;transform:skew(-24deg);opacity:.8}
+.art-chip{position:absolute;right:0;top:18%;padding:15px 18px;border:1px solid #fff;border-radius:16px;background:#ffffffdf;box-shadow:0 12px 32px #154a7c20;font-size:13px;font-weight:850;color:#174b85}
+.art-chip span{color:var(--blue)}
+.scrollhint{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:1.5px;color:#57769d}
+/* ========== About (nested pages) ========== */
+.about-page{justify-content:flex-start;align-items:stretch;min-height:0;padding-top:clamp(16px,2.5vh,26px);background:radial-gradient(ellipse at 90% 10%,#e1f2ff 0,transparent 34%),linear-gradient(120deg,#f9fcff,#eef6ff)}
+.about-wrap{display:flex;flex-direction:column;width:100%;max-width:1440px;height:100%;min-height:0;margin:0 auto}
+.about-tabs{position:relative;z-index:2;display:flex;flex:none;align-items:stretch;gap:22px;min-height:35px;margin-bottom:16px;box-shadow:inset 0 -1px 0 #d7e6f7;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.about-tabs::-webkit-scrollbar{display:none}
+.about-tabs a{position:relative;padding:0 0 11px;font-size:12px;font-weight:800;color:#526987;white-space:nowrap;transition:color .25s}
+.about-tabs a.active, .about-tabs a:hover{color:var(--blue)}
+/* Satu indikator yang bergeser antar tab (menggantikan ::after per tab) */
+.about-tab-indicator{position:absolute;left:0;bottom:0;height:3px;width:var(--w,0);border-radius:5px;background:var(--grad);transform:translateX(var(--x,0));transition:transform .45s cubic-bezier(.22,.7,.25,1),width .45s cubic-bezier(.22,.7,.25,1);pointer-events:none}
+.about-tabs.no-anim .about-tab-indicator{transition:none}
+.about-subpages{flex:1 1 auto;height:0;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.about-subpages::-webkit-scrollbar{display:none}
+.about-subpages.is-moving{scroll-snap-type:none}
+.about-subpages.is-ready .about-subpage>*{opacity:0;transform:translateY(18px);transition:opacity .35s ease,transform .45s cubic-bezier(.22,.7,.25,1)}
+.about-subpages.is-ready .about-subpage.is-active>*{opacity:1;transform:none;transition-delay:.12s}
+.about-subpage{display:flex;align-items:flex-start;height:100%;min-height:100%;scroll-snap-align:start}
+.about-article{min-width:0}
+.about-page-title{font-size:clamp(34px,4vw,52px)}
+.about-lead{color:#405675}
+.about-lead strong{color:#0b2859}
+/* About / Profil */
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,32%);gap:clamp(28px,3.4vw,48px);width:100%}
+.about-profile-title{max-width:760px;font-size:clamp(38px,3.6vw,52px);color:#091c4c}
+#about-profil .about-lead{margin-bottom:25px;color:#435875}
+#about-profil .about-lead strong{font-weight:750;color:#102b55}
+.competency-heading{display:flex;align-items:center}
+.about-heading{flex:none;letter-spacing:-.45px;white-space:nowrap;color:#091c4c}
+.competency-heading span{flex:1;height:1px;background:#d2deec}
+.profile-competencies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.competency-item{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:start;min-width:0}
+.competency-icon{display:grid;place-items:center;border:1px solid #e1ebf6;background:#f0f6fd}
+.competency-icon svg{fill:none;stroke:#2469ad;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.competency-item h4{margin:1px 0 4px;line-height:1.35;color:#142d52}
+.competency-item p{color:#64758d}
+.profile-card{display:flex;flex-direction:column;width:100%;overflow:hidden;border:1px solid #dce7f3;background:#ffffffd1}
+.profile-photo{display:block;width:100%;object-fit:cover;object-position:center 30%;background:#eaf4ff}
+.profile-card h3{border-bottom:1px solid #e4ebf3;text-align:center;letter-spacing:.1px}
+.profile-meta{display:grid;padding:1px 2px 12px;border-bottom:1px solid #e4ebf3}
+.meta-line{display:grid;grid-template-columns:17px 68px 7px minmax(0,1fr);align-items:start;color:#526780}
+.meta-line svg{margin-top:1px;fill:none;stroke:#1768bd;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.meta-label{white-space:nowrap;color:#425b78}
+.meta-colon{text-align:center}
+.meta-value{overflow-wrap:anywhere;color:#263f60}
+.social-row{display:flex;justify-content:center}
+.social-row a{display:grid;place-items:center;border:1px solid #e1eaf4;border-radius:50%;background:#fff;color:var(--blue);box-shadow:0 2px 7px #14375f14;transition:.2s}
+.social-row a:hover{background:var(--blue);color:#fff;transform:translateY(-2px)}
+.social-row svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* About / Pendidikan */
+.education-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,32%);align-items:start;gap:clamp(28px,3.4vw,48px);width:100%;max-width:none;margin:0}
+.education-content{align-self:start;text-align:left}
+.education-content .about-page-title{font-size:clamp(38px,4.2vw,56px);line-height:1.03;letter-spacing:-2px}
+.education-content .about-page-title span{color:var(--blue)}
+.education-intro{max-width:610px}
+.education-timeline{display:grid;margin:30px 0 0 8px;padding-left:25px;border-left:1px solid #c9def4}
+.education-item{position:relative}
+.education-marker{position:absolute;left:-31px;top:4px;width:11px;height:11px;border:2px solid #fff;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px #e0f0ff}
+.education-pending .education-marker{background:#a8bfd9;box-shadow:0 0 0 5px #edf4fb}
+.education-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px}
+.education-level{font-size:9px;font-weight:900;letter-spacing:1.45px;color:#6b83a2}
+.education-status{padding:5px 8px;border-radius:99px;background:#e7f3ff;font-size:9px;font-weight:850;letter-spacing:.8px;color:var(--blue)}
+.education-status-lulus{padding:5px 8px;border-radius:99px;background:#e7fff3;font-size:9px;font-weight:850;letter-spacing:.8px;color:var(--green)}
+.education-details h3{margin-bottom:4px;letter-spacing:-.4px;color:#0b2455}
+.education-pending h3{color:#0e1825}
+.education-major{margin-bottom:8px;font-weight:750;color:#2873b9}
+.education-description{max-width:540px;color:#647995}
+.education-visual{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
+.education-visual>img{display:block;width:min(100%,510px);height:auto;object-fit:contain;filter:drop-shadow(0 18px 25px #0d39751a)}
+/* Education focus — floating glass card overlapping the illustration */
+.education-focus{position:relative;z-index:2;width:88%;max-width:390px;margin:-124px auto 0;border:1px solid rgba(255,255,255,.94);border-radius:23px;background:rgba(255,255,255,.50);box-shadow:0 14px 36px rgba(23,76,128,.10),inset 0 1px 0 rgba(255,255,255,.82);backdrop-filter:blur(19px);-webkit-backdrop-filter:blur(19px)}
+.education-focus-title{display:flex;align-items:center;gap:13px;margin-bottom:14px;color:#102957}
+.focus-icon{display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:14px;background:rgba(255,255,255,.82);color:#0878c9;box-shadow:0 3px 12px rgba(27,83,143,.06)}
+.focus-icon svg{width:25px;height:25px;fill:currentColor}
+.education-focus-title strong{font-size:16px;font-weight:850;letter-spacing:-.35px}
+.education-focus-list{display:grid;gap:9px;padding-left:28px}
+.education-focus-item{position:relative;padding-left:23px;font-size:13px;line-height:1.45;font-weight:550;color:#102b57}
+.education-focus-item::before{content:"";position:absolute;left:0;top:3px;width:10px;height:6px;border-left:2px solid #0878d9;border-bottom:2px solid #0878d9;transform:rotate(-45deg)}
+/* ========== Pengalaman ========== */
+.experience{background:linear-gradient(180deg,#f0f7ff,#f9fbff)}
+.experience-box{padding:22px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tab{padding:9px 15px;border:1px solid var(--line);border-radius:99px;background:#f5faff;font-size:12px;font-weight:800;color:#35577f}
+.tab.active{border-color:transparent;background:var(--grad);color:#fff}
+.exp-grid{display:grid;grid-template-columns:1fr .9fr;gap:20px}
+.exp-grid h3{margin-bottom:7px;font-size:25px}
+.exp-grid p{font-size:13px;line-height:1.55;color:var(--muted)}
+.taskgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.task{padding:12px;border:1px solid #e1edfa;border-radius:13px;background:#fff}
+.task small{display:block;margin-top:5px;font-size:11px;line-height:1.4;color:var(--muted)}
+.equipment{padding:20px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#fff,#eaf5ff)}
+.equipment h4{margin-bottom:12px;font-size:15px}
+.equipment-list{display:flex;flex-wrap:wrap;gap:8px}
+.equipment-list span{padding:9px 11px;border:1px solid #dceafa;border-radius:10px;background:#fff;font-size:11px;font-weight:750;color:#24558a}
+/* ========== Proyek ========== */
+.projects{background:#fff}
+.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.project{display:flex;flex-direction:column;padding:23px}
+.project .tag{font-size:10px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue)}
+.project h3{margin:9px 0}
+.project p{font-size:13px;line-height:1.6;color:var(--muted)}
+.metrics{display:flex;flex-wrap:wrap;gap:9px;margin:17px 0}
+.metric{padding:10px 12px;border-radius:11px;background:#eff7ff;font-size:11px;color:#365b80}
+.metric b{color:var(--blue)}
+.demo{align-self:flex-start;margin-top:auto;padding:10px 14px;border:1px solid #bcd8f7;border-radius:99px;background:#fff;font-size:12px;font-weight:850;color:#075bb6}
+/* ========== Skill ========== */
+.skills{background:#f0f7ff}
+.skillgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.skill{padding:23px}
+.skill h3{margin-bottom:12px;font-size:16px}
+.skill p{font-size:12px;line-height:1.6;color:var(--muted)}
+/* ========== Kontak ========== */
+.contact{background:linear-gradient(110deg,#073b78,#075bb5 70%,#078ce6);color:#fff}
+.contact .eyebrow{color:#b9ddff}
+.contact .eyebrow::before{background:#8dd7ff}
+.contact h2{margin:12px 0;font-size:clamp(34px,4vw,54px)}
+.contact p{max-width:570px;line-height:1.7;color:#d8eaff}
+.contact-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.contact-links a{padding:12px 16px;border-radius:12px;font-size:13px}
+/* ========== Modal & toast ========== */
+.modal{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:18px;background:#061632aa}
+.modal.open{display:flex}
+.dialog{width:min(850px,100%);max-height:86vh;overflow:auto;border-radius:20px;background:#fff;box-shadow:0 30px 90px #001b3b55}
+.dialog-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:17px 20px;border-bottom:1px solid var(--line);background:#fff}
+.dialog-head h3{font-size:17px}
+.close{padding:8px 11px;border:0;border-radius:9px;background:#edf5ff;font-weight:850;color:#174578}
+.dialog-body{padding:20px}
+.sheet-tabs{display:flex;gap:7px;margin-bottom:15px}
+.sheet-tabs button{padding:9px 13px;border:1px solid var(--line);border-radius:9px;background:#f3f8ff;font-size:12px;font-weight:800;color:#31577f}
+.sheet-tabs button.active{border-color:#9ecafa;background:#dceeff;color:#075db7}
+.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:9px;margin-bottom:12px}
+.toolbar input{min-width:210px;padding:10px;border:1px solid var(--line);border-radius:9px}
+.toolbar button{padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:#f3f8ff;font-weight:750;color:#22558d}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th{padding:11px;background:#eaf3ff;text-align:left;color:#204d7e}
+td{padding:10px;border-top:1px solid #e8eff8}
+tr:nth-child(even) td{background:#fafcff}
+.factgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fact{padding:14px;border:1px solid #e1edfa;border-radius:13px;background:#f1f7ff}
+.fact b{font-size:13px}
+.fact small{display:block;margin-top:5px;font-size:11px;line-height:1.4;color:var(--muted)}
+.sheet-about{line-height:1.7;color:var(--muted)}
+.toast{position:fixed;bottom:20px;left:50%;z-index:3000;padding:11px 16px;border-radius:99px;background:#102d58;font-size:12px;color:#fff;opacity:0;transform:translate(-50%,20px);transition:.2s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){
+  .about-tab-indicator, .about-tabs a{transition:none}
+  .about-subpages{scroll-behavior:auto}
+  .about-subpages.is-ready .about-subpage>*{opacity:1;transform:none;transition:none}
+}
+/* ========== Responsive ========== */
+@media(max-width:900px){
+  .brand{min-width:220px}
+  nav{gap:13px}
+  nav a{font-size:12px}
+  .page{padding-left:35px;padding-right:35px}
+  .home-grid{grid-template-columns:1fr .8fr}
+  .exp-grid{grid-template-columns:1fr .8fr}
+  .about-grid{grid-template-columns:minmax(0,1fr) 270px;gap:22px}
+  .profile-competencies{column-gap:14px;row-gap:16px}
+  .profile-photo{height:170px}
+  .education-layout{grid-template-columns:minmax(0,1fr) minmax(250px,.8fr);gap:22px}
+  .education-visual>img{width:115%}
+  .education-content .about-page-title{font-size:42px}
+}
+@media(max-height:700px) and (min-width:701px){
+  .page{padding-top:20px;padding-bottom:20px}
+  .section-head{margin-bottom:16px}
+  .task{padding:9px}
+  .home-art{height:420px}
+}
+@media(max-width:700px){
+  :root{--header:66px}
+  header{gap:10px;padding:0 15px}
+  .brand{min-width:0}
+  .logo{font-size:30px}
+  .brand strong{font-size:13px}
+  .brand small{font-size:7px}
+  .cv{display:none}
+  .menu{display:block}
+  nav{display:none;position:absolute;top:70px;left:12px;right:12px;flex-direction:column;align-items:stretch;gap:0;padding:8px;border:1px solid var(--line);border-radius:15px;background:#fff;box-shadow:0 12px 30px #143b671a}
+  nav.open{display:flex}
+  nav a{padding:12px}
+  .page{justify-content:flex-start;height:calc(100dvh - var(--header));flex-basis:calc(100dvh - var(--header));padding:25px 19px}
+  .home, .contact{justify-content:center}
+  .home-grid, .project-grid, .skillgrid, .exp-grid{grid-template-columns:1fr}
+  .home-art{height:230px;min-height:230px;margin-top:5px}
+  .abstract-person{width:180px;height:200px}
+  .art-chip{right:5%;top:12%;font-size:10px}
+  h1{font-size:44px}
+  .role{font-size:19px}
+  .lead{font-size:14px}
+  .scrollhint{bottom:8px}
+  .section-head{display:block;margin-bottom:18px}
+  .section-head p{margin-top:9px}
+  .experience-box{padding:13px}
+  .equipment{padding:14px}
+  .factgrid{grid-template-columns:1fr}
+  .contact h2{font-size:35px}
+  .about-page{padding-top:12px}
+  .about-tabs{gap:17px;margin-bottom:6px}
+  .about-subpage{height:100%;min-height:100%;overflow-y:auto;padding:24px 0 20px}
+  .about-page-title{font-size:36px}
+  .about-grid{grid-template-columns:1fr;gap:20px}
+  .profile-card{grid-row:1;max-width:340px;margin:0 auto}
+  .profile-photo{height:190px}
+  .about-profile-title{font-size:38px;letter-spacing:-1.5px;margin-bottom:14px}
+  #about-profil .about-lead{margin-bottom:22px;font-size:14px;line-height:1.72}
+  .profile-competencies{grid-template-columns:1fr;row-gap:14px}
+  .education-layout{grid-template-columns:1fr;gap:12px;padding:12px 4px 24px}
+  .education-content .about-page-title{margin:8px 0 12px;font-size:39px}
+  .education-details h3{font-size:19px}
+  .education-visual{width:100%;max-width:430px;margin:0 auto}
+  .education-visual>img{width:100%;max-height:280px}
+  .education-focus{width:88%;max-width:390px;margin-top:-56px;padding:19px 18px 20px;border-radius:19px;backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px)}
+  .education-focus-title strong{font-size:14px}
+  .education-focus-list{gap:9px;padding-left:27px}
+  .education-focus-item{font-size:12px}
+  .taskgrid{grid-template-columns:1fr 1fr}
+}
+/* ========== Refinement: consistent typography + centered About navigation ========== */
+:root{--font-ui: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;--text-body: 14px}
+html, body, button, input, textarea, select{font-family:var(--font-ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-size:var(--text-body);line-height:1.55}
+h1, h2, h3, h4, p, button, a{font-family:var(--font-ui)}
+/* Keep headings consistent across the six main pages and About subpages. */
+.section-head h2, .contact h2{font-weight:850;line-height:1.12;letter-spacing:-1.25px}
+.section-head p, .lead, .about-lead, .education-description, .exp-grid p, .project p, .skill p, .contact p{line-height:1.7}
+.eyebrow{font-size:11px;letter-spacing:2px;line-height:1.4}
+nav a, .cv, .primary, .secondary, .tab, .demo, .contact-links a{font-size:13px}
+.about-page{padding-top:clamp(18px,3vh,30px)}
+.about-tabs-pill{align-self:center;justify-content:center;align-items:center;width:max-content;max-width:min(100%,760px);overflow-x:auto;overflow-y:hidden;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.76);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.about-tabs-pill a{display:flex;align-items:center;justify-content:center;border-radius:999px;letter-spacing:.15px;color:#526987;transition:background .22s ease,color .22s ease,box-shadow .22s ease}
+.about-tabs-pill a.active{color:#0b2859;background:#eaf3ff;box-shadow:0 2px 8px rgba(24,74,130,.08)}
+.about-tabs-pill .about-tab-indicator{display:none}
+.about-profile-title{font-size:clamp(40px,4.2vw,58px);font-weight:900}
+.about-profile-title span{color:var(--blue)}
+/* Normalize body copy and card typography without flattening the visual hierarchy. */
+.competency-item p, .meta-line{font-size:12px}
+.education-details h3{line-height:1.3}
+.education-major{font-size:13px}
+.exp-grid p, .task small, .project p, .skill p{font-size:13px}
+.task b{font-size:12px}
+.equipment-list span, .metric, .fact small, .hint{font-size:11px}
+.project h3{font-size:20px;line-height:1.3}
+.skill h3, .equipment h4{font-size:16px}
+.dialog-body, .sheet-about{font-size:13px;line-height:1.7}
+table{font-size:12px}
+@media(max-width:700px){
+  .about-page{padding-top:12px}
+  .about-tabs-pill{align-self:stretch;width:100%;max-width:100%;justify-content:flex-start;min-height:50px;margin:0 auto 8px;padding:5px;gap:3px}
+  .about-tabs-pill a{flex:1 0 auto;min-height:38px;padding:0 14px;font-size:11px}
+  .about-profile-title{font-size:clamp(35px,9vw,43px);letter-spacing:-1.45px}
+  .about-lead{font-size:14px}
+  .section-head h2{font-size:clamp(28px,8vw,36px)}
+  .section-head p{font-size:13px}
+}
+/* Reduce the visual weight of the About shell and bring content closer to the nav. */
+.about-page{padding-top:clamp(12px,1.8vh,20px);padding-bottom:12px}
+.about-wrap{gap:0}
+.about-tabs-pill{min-height:46px;margin:0 auto 10px;padding:4px;gap:4px;border-radius:999px;box-shadow:0 4px 14px rgba(25,75,130,.07),inset 0 1px 0 rgba(255,255,255,.9)}
+.about-tabs-pill a{min-height:36px;padding:0 16px 1px;font-size:11.5px;font-weight:700}
+.about-subpages{scroll-padding-top:0}
+.about-subpage{padding:5px 0 10px}
+.about-grid{grid-template-columns:minmax(0,1fr) minmax(260px,29%);gap:clamp(22px,2.8vw,38px);align-items:center}
+.about-profile-title{margin-bottom:11px;font-size:clamp(36px,3.55vw,49px);letter-spacing:-1.65px;line-height:1.04}
+.competency-heading{gap:12px;margin-bottom:12px}
+.about-heading{font-size:19px}
+.profile-competencies{gap:14px 20px}
+.competency-item{grid-template-columns:32px minmax(0,1fr);gap:9px}
+.competency-icon{width:32px;height:32px;border-radius:9px}
+.competency-icon svg{width:19px;height:19px}
+.competency-item h4{font-size:12.5px;margin-bottom:3px}
+.competency-item p{font-size:11px;line-height:1.45}
+.profile-card{padding:10px;border-radius:13px;box-shadow:0 5px 16px rgba(20,55,95,.08)}
+.profile-photo{height:155px;margin-bottom:9px;border-radius:9px}
+.profile-card h3{margin-bottom:8px;padding-bottom:8px;font-size:15px}
+.profile-meta{gap:7px;padding-bottom:9px}
+.meta-line{grid-template-columns:15px 62px 6px minmax(0,1fr);column-gap:5px;font-size:10.5px;line-height:1.4}
+.meta-line svg{width:14px;height:14px}
+.social-row{gap:11px;padding-top:9px}
+.social-row a{width:30px;height:30px}
+.social-row svg{width:15px;height:15px}
+/* Match the profile's content density to the calmer education layout. */
+.education-layout{padding:4px 0 14px;gap:clamp(22px,2.8vw,38px)}
+.education-content .about-page-title{margin:2px 0 9px;font-size:clamp(36px,3.8vw,50px)}
+.education-intro{font-size:14px;line-height:1.65}
+.education-timeline{gap:20px;margin-top:21px}
+.education-details h3{font-size:19px}
+.education-description{font-size:12px;line-height:1.62}
+.education-focus{padding:18px 20px 19px}
+/* Other About subpages: keep titles and cards visually consistent, without oversized blocks. */
+.about-page-title{margin:2px 0 9px;font-size:clamp(32px,3.5vw,46px);letter-spacing:-1.4px}
+.about-lead{margin:4px 0 14px;font-size:14px;line-height:1.65}
+@media(max-width:900px) and (min-width:701px){
+  .about-grid{grid-template-columns:minmax(0,1fr) 250px;gap:20px}
+  .profile-photo{height:145px}
+  #about-profil .about-lead{font-size:13px}
+  .profile-competencies{gap:12px 14px}
+}
+@media(max-width:700px){
+  .about-page{padding-top:9px;padding-bottom:8px}
+  .about-tabs-pill{min-height:44px;margin-bottom:6px;padding:3px;gap:2px}
+  .about-tabs-pill a{min-height:35px;padding:0 12px;font-size:10.5px}
+  .about-subpage{padding:12px 0 16px}
+  #about-profil{padding-top:4px}
+  .about-grid{gap:14px}
+  .about-profile-title{font-size:36px;letter-spacing:-1.3px;margin-bottom:10px}
+  #about-profil .about-lead{font-size:13px;line-height:1.62;margin-bottom:16px}
+  .competency-heading{margin-bottom:11px}
+  .profile-competencies{gap:12px}
+  .profile-card{max-width:310px;padding:9px}
+  .profile-photo{height:145px}
+  .meta-line{font-size:10.5px}
+  .education-layout{padding:7px 3px 18px;gap:9px}
+  .education-content .about-page-title{font-size:36px;margin:4px 0 9px}
+  .education-timeline{gap:17px;margin-top:18px}
+  .education-focus{padding:16px 16px 17px}
+}
+/* About V3: add breathing room below the centered tab navigation. */
+.about-tabs-pill{margin-bottom:clamp(30px,5.5vh,58px)}
+.about-subpage{padding-top:10px}
+#about-profil{padding-top:10px}
+@media(max-width:700px){
+  .about-tabs-pill{margin-bottom:clamp(22px,4vh,38px)}
+  .about-subpage{padding-top:14px}
+  #about-profil{padding-top:14px}
+}
+/* About V4: align Profil layout rhythm with the Pendidikan subpage. */
+#about-profil .about-grid{grid-template-columns:minmax(0,1fr) minmax(280px,32%);align-items:start;gap:clamp(22px,2.8vw,38px);padding:4px 0 14px}
+#about-profil .about-article{min-width:0;padding-top:0}
+#about-profil .about-profile-title{margin:2px 0 9px;font-size:clamp(36px,3.8vw,50px);line-height:1.03;letter-spacing:-2px;font-weight:850}
+#about-profil .about-lead{max-width:610px;margin:3px 0 20px;font-size:14px;line-height:1.65}
+#about-profil .competency-heading{gap:12px;margin:0 0 13px}
+#about-profil .about-heading{font-size:19px;letter-spacing:-.4px}
+#about-profil .profile-competencies{gap:15px 20px}
+#about-profil .competency-item{grid-template-columns:32px minmax(0,1fr);gap:9px}
+#about-profil .competency-icon{width:32px;height:32px}
+#about-profil .competency-icon svg{width:19px;height:19px}
+#about-profil .competency-item h4{font-size:12.5px}
+#about-profil .competency-item p{font-size:11px;line-height:1.5}
+#about-profil .profile-card{align-self:start;margin-top:2px;padding:10px}
+#about-profil .profile-photo{height:clamp(150px,17vw,190px);margin-bottom:10px}
+#about-profil .profile-card h3{margin-bottom:9px;padding-bottom:9px;font-size:15px}
+#about-profil .profile-meta{gap:8px;padding-bottom:10px}
+#about-profil .meta-line{font-size:10.5px;line-height:1.45}
+#about-profil .social-row{padding-top:10px}
+@media(max-width:900px) and (min-width:701px){
+  #about-profil .about-grid{grid-template-columns:minmax(0,1fr) 250px;gap:20px}
+  #about-profil .about-profile-title{font-size:42px}
+  #about-profil .about-lead{font-size:13px}
+}
+@media(max-width:700px){
+  #about-profil .about-grid{grid-template-columns:1fr;gap:14px;padding:4px 3px 18px}
+  #about-profil .profile-card{grid-row:1;width:100%;max-width:310px;margin:0 auto}
+  #about-profil .profile-photo{height:145px}
+  #about-profil .about-profile-title{margin:4px 0 9px;font-size:36px;letter-spacing:-1.3px}
+  #about-profil .about-lead{margin:3px 0 16px;font-size:13px;line-height:1.62}
+  #about-profil .profile-competencies{grid-template-columns:1fr;gap:12px}
+}
+/* About V5: lower the profile card slightly to balance the article column. */
+@media(min-width:701px){
+  #about-profil .profile-card{margin-top:38px}
+}
+@media(min-width:701px) and (max-width:900px){
+  #about-profil .profile-card{margin-top:30px}
+}
+@media(max-width:700px){
+  #about-profil .profile-card{margin-top:0}
+}
+/* V6 — visual refresh for About / Experience and About / Skill */
+.experience-role-title{margin:0 0 13px;font-size:clamp(21px,2vw,27px);letter-spacing:-.6px;color:#10264b}
+.experience-explore-link{display:inline-flex;align-items:center;gap:9px;width:max-content;padding:8px 12px;border:1px solid #d5e4f4;border-radius:30px;background:#fff;color:#075ac7;font-size:12px;font-weight:750;text-decoration:none;box-shadow:0 4px 12px #153d6910}
+.experience-explore-link:hover{transform:translateY(-1px)}
+/* V7 — supplied visual assets, connected to each section's content */
+.section-asset{display:block;width:100%;height:100%;max-height:470px;object-fit:contain;filter:drop-shadow(0 14px 20px #2b56851b);position:relative;z-index:1}
+.experience-asset{transform:scale(1.04)}
+.asset-ui-tag{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #c8def2;border-radius:24px;background:#ffffffed;color:#254466;font-size:9px;font-weight:800;letter-spacing:.55px;box-shadow:0 7px 18px #19466b1c;backdrop-filter:blur(8px);white-space:nowrap}
+.asset-ui-tag-top{top:7%;right:3%}
+.asset-ui-tag-bottom{bottom:8%;left:2%}
+.asset-ui-tag>span:last-child{color:#1479d4;font-size:13px}
+.asset-status-dot{width:7px;height:7px;border-radius:50%;background:#27b982;box-shadow:0 0 0 3px #27b98222}
+@media(max-width:900px){
+  .section-asset{max-height:380px}
+}
+@media(max-width:700px){
+  .section-asset{max-height:320px}
+  .asset-ui-tag{font-size:8px;padding:6px 9px}
+  .asset-ui-tag-top{top:2%}
+  .asset-ui-tag-bottom{bottom:2%}
+}
+/* V8 — Experience and Skill follow the same two-column composition as Education */
+.experience-education-layout{grid-template-columns:minmax(0,1fr) minmax(280px,32%);align-items:start;gap:clamp(28px,3.4vw,48px);padding:4px 0 14px}
+.experience-content .about-page-title, #about-skill .toolkit-heading .about-page-title{margin:2px 0 9px;font-size:clamp(36px,3.8vw,50px);line-height:1.03;letter-spacing:-2px}
+.experience-content .education-intro, #about-skill .toolkit-heading .education-intro{max-width:620px;margin:0 0 20px}
+.experience-visual{position:relative;align-self:start;justify-self:center;width:100%;min-height:0;margin:0}
+.experience-visual>img{width:100%;height:auto;max-height:none;object-fit:contain}
+.experience-visual:before{content:"";position:absolute;z-index:-1;border-radius:48%}
+.experience-visual:after{content:none}
+.experience-visual .asset-ui-tag-top{top:8%;right:0}
+.experience-visual .asset-ui-tag-bottom{bottom:7%;left:0}
+@media(max-width:900px){
+  .experience-education-layout{grid-template-columns:minmax(0,1fr) minmax(250px,.8fr);gap:22px}
+  .experience-content .about-page-title, #about-skill .toolkit-heading .about-page-title{font-size:42px}
+  .experience-visual{max-width:100%}
+}
+@media(max-width:700px){
+  .experience-education-layout{grid-template-columns:1fr;gap:12px;padding:7px 3px 18px}
+  .experience-content .about-page-title, #about-skill .toolkit-heading .about-page-title{font-size:36px;margin:4px 0 9px}
+  .experience-content .education-intro, #about-skill .toolkit-heading .education-intro{margin-bottom:15px}
+  .experience-visual{width:100%;max-width:430px;margin:0 auto}
+  .experience-visual>img{width:100%;max-height:280px}
+  .experience-visual .asset-ui-tag{font-size:8px;padding:6px 8px}
+}
+/* V9 — reduce illustration dominance; keep information as the primary focal point */
+.experience-visual{max-width:420px;opacity:.94}
+.experience-visual>img{filter:drop-shadow(0 7px 11px #2b568510)}
+.experience-visual .experience-asset{transform:scale(.86)}
+.experience-visual:before{inset:13% 9%;background:radial-gradient(ellipse,#e5f1fc 0%,#f0f7fd 50%,transparent 74%)}
+.experience-visual .asset-ui-tag{box-shadow:0 3px 9px #19466b12;background:#ffffffdf;border-color:#d6e4f1}
+@media(max-width:900px){
+  .experience-visual{max-width:370px}
+  .experience-visual .experience-asset{transform:scale(.9)}
+}
+@media(max-width:700px){
+  .experience-visual{max-width:340px;opacity:1}
+  .experience-visual .experience-asset{transform:scale(.94)}
+}
+/* V11 — single-role career timeline, based on the supplied reference */
+.experience-content .about-page-title, #about-skill .toolkit-heading .about-page-title{white-space:nowrap}
+.experience-content .about-page-title span, #about-skill .toolkit-heading .about-page-title span{display:inline;color:var(--blue)}
+.experience-history{margin:25px 0 0 10px;padding:0 0 0 28px}
+.experience-history-item{position:relative;padding:0 0 2px}
+.experience-history-item .experience-role-title, .experience-future-item .experience-role-title{margin:0 0 5px;font-size:clamp(23px,2.35vw,29px);line-height:1.2;color:#15233f}
+.experience-future-item .experience-role-title{margin-bottom:17px}
+.experience-history-separator{color:#b6c4d5}
+.experience-duty-list{display:grid;gap:6px;margin:0 0 14px;padding-left:19px;color:#303d50;font-size:13px;line-height:1.55}
+.experience-duty-list li{padding-left:1px}
+.experience-duty-list strong{color:#1a2b48}
+.experience-history-item .experience-explore-link{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;font-size:13px;font-weight:700}
+.experience-history-item .experience-explore-link:hover{transform:translateX(2px)}
+.experience-contact-link:hover{background:#edf5ff;border-color:#8fb6e7}
+@media(max-width:900px){
+  .experience-content .about-page-title, #about-skill .toolkit-heading .about-page-title{white-space:normal}
+  .experience-history{margin-top:20px}
+}
+@media(max-width:700px){
+  .experience-history{margin:19px 0 0 8px;padding-left:22px}
+  .experience-history-marker{left:-31px}
+  .experience-history-item .experience-role-title, .experience-future-item .experience-role-title{font-size:23px}
+  .experience-future-item .experience-role-title{margin-bottom:14px}
+  .experience-duty-list{font-size:11px;gap:5px}
+  .experience-contact-link{font-size:11px;padding:9px 13px}
+}
+/* V12 — future opportunity follows the current role in the career timeline */
+.experience-future-marker{place-items:center;font-size:9px}
+@media(max-width:700px){
+  .experience-future-marker{left:-31px;top:16px}
+  .experience-contact-link{min-height:40px;padding:9px 15px}
+}
+/* V13 — polished notification-inspired CTA: noticeable, premium, and accessible */
+.experience-contact-link{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:10px 18px;overflow:hidden;border:1px solid #0b63d8;border-radius:28px;background:linear-gradient(105deg,#1689ee 0%,#0866dc 48%,#064fc2 100%);color:#fff;font-size:12px;font-weight:850;text-decoration:none;box-shadow:0 7px 17px #0868d733,inset 0 1px 0 #ffffff55;transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+.experience-contact-link:before{content:"";position:absolute;z-index:-1;top:-60%;left:-65%;width:42%;height:220%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,#ffffffa8 48%,transparent);animation:contactButtonShine 3.7s ease-in-out infinite}
+.experience-contact-link:hover{transform:translateY(-2px) scale(1.025);box-shadow:0 11px 23px #0868d74a,inset 0 1px 0 #ffffff66;filter:saturate(1.1)}
+.experience-contact-link:active{transform:translateY(0) scale(.99)}
+.experience-contact-link:focus-visible{outline:3px solid #8bbdff;outline-offset:4px}
+.contact-link-icon{font-size:15px;line-height:1}
+.contact-link-arrow{font-size:17px;line-height:1;transition:transform .22s ease}
+@keyframes contactButtonShine{
+  0%, 18%{left:-70%;opacity:0}
+  30%{opacity:.9}
+  62%{left:140%;opacity:0}
+  100%{left:140%;opacity:0}
+}
+@media(max-width:700px){
+  .experience-contact-link{min-height:42px;padding:9px 15px}
+}
+@media(prefers-reduced-motion:reduce){
+  .experience-future-item, .experience-contact-link{transition:none}
+  .experience-contact-link:before{animation:none}
+}
+/* V14 Legendary VIP future opportunity card */
+.experience-future-item{isolation:isolate;transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s ease,border-color .32s ease}
+.experience-contact-link .contact-link-icon{font-size:15px;line-height:1}
+.experience-contact-link .contact-link-arrow{font-size:17px;line-height:1;transition:transform .22s ease}
+.experience-contact-link:hover .contact-link-arrow{transform:translateX(4px)}
+@keyframes legendaryButtonGlint{0%,16%{left:-70%;opacity:0}28%{opacity:1}57%{left:145%;opacity:0}100%{left:145%;opacity:0}}
+@media(max-width:700px){
+  .experience-contact-link.legendary-contact-link{min-height:43px;padding:10px 16px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .experience-future-item, .experience-contact-link.legendary-contact-link{transition:none}
+  .experience-contact-link.legendary-contact-link:before{animation:none}
+}
+/* V16 — open timeline opportunity: no enclosing card, only premium headline + CTA */
+.experience-future-item{position:relative;z-index:2}
+.experience-contact-link.legendary-contact-link{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:49px;padding:12px 22px;overflow:hidden;border:1px solid rgba(125,211,252,.9);border-radius:999px;background:linear-gradient(105deg,#1746c7 0%,#087fe8 45%,#06b6d4 100%);color:#fff;font-size:13px;font-weight:850;text-decoration:none;box-shadow:0 0 0 2px rgba(56,189,248,.14),0 8px 22px rgba(2,132,199,.28),0 0 20px rgba(34,211,238,.2),inset 0 1px 0 rgba(255,255,255,.52);transition:transform .28s cubic-bezier(.2,1.6,.4,1),box-shadow .28s ease,filter .28s ease}
+.experience-contact-link.legendary-contact-link:before{content:"";position:absolute;z-index:-1;top:-75%;left:-65%;width:38%;height:250%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.95) 48%,rgba(255,255,255,.2) 62%,transparent);animation:legendaryButtonGlint 3.4s ease-in-out infinite;pointer-events:none}
+.experience-contact-link.legendary-contact-link:after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.25);border-radius:inherit;pointer-events:none}
+.experience-contact-link.legendary-contact-link:hover{transform:translateY(-3px) scale(1.055);box-shadow:0 0 0 3px rgba(56,189,248,.2),0 13px 29px rgba(2,132,199,.4),0 0 26px rgba(34,211,238,.34),inset 0 1px 0 rgba(255,255,255,.65);filter:saturate(1.12) brightness(1.06)}
+.experience-contact-link.legendary-contact-link:active{transform:translateY(0) scale(.99)}
+.experience-contact-link.legendary-contact-link:focus-visible{outline:3px solid #7dd3fc;outline-offset:4px}
+@media(max-width:700px){
+  .experience-future-marker{left:-31px;top:3px}
+  .experience-contact-link.legendary-contact-link{min-height:45px;padding:10px 17px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .experience-contact-link.legendary-contact-link:before{animation:none}
+}
+/* V18 — timeline ends at the future node; headline wave travels left to right intermittently */
+.experience-history{position:relative;border-left:0 !important}
+.experience-history-item:after{content:"";position:absolute;z-index:0;left:-29px;top:12px;width:3px;height:calc(100% + 38px);border-radius:99px;background:linear-gradient(180deg,#2563eb 0%,#38bdf8 52%,#2563eb 100%);opacity:.58}
+.experience-history-item, .experience-future-item{position:relative;z-index:2}
+.experience-history-marker{position:absolute;z-index:3;left:-37px;top:4px;width:17px;height:17px;border:3px solid #fff;border-radius:50%;background:#1d4ed8;box-shadow:0 0 0 4px #dbeafe,0 0 0 7px rgba(59,130,246,.22),0 0 13px rgba(37,99,235,.32)}
+.experience-future-item{margin:38px 0 0 !important;padding:0 !important;border:0 !important;outline:0 !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important;overflow:visible !important;transform:none !important}
+.experience-future-marker{position:absolute;z-index:4;left:-37px;top:3px;display:block;width:19px;height:19px;padding:0;border:3px solid #fff;border-radius:50%;background:linear-gradient(135deg,#22d3ee,#2563eb);color:transparent;box-shadow:0 0 0 4px rgba(56,189,248,.2),0 0 0 8px rgba(56,189,248,.08),0 0 18px rgba(14,165,233,.55)}
+.experience-future-marker:after{content:"";position:absolute;inset:4px;border-radius:50%;background:#fff;box-shadow:0 0 7px rgba(255,255,255,.9)}
+.experience-future-item .experience-contact-link.legendary-contact-link{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:49px;padding:12px 22px;overflow:hidden;border:1px solid rgba(125,211,252,.9);border-radius:999px;background:linear-gradient(105deg,#1746c7 0%,#087fe8 45%,#06b6d4 100%);color:#fff;font-size:13px;font-weight:850;text-decoration:none;box-shadow:0 0 0 2px rgba(56,189,248,.14),0 8px 22px rgba(2,132,199,.28),0 0 20px rgba(34,211,238,.2),inset 0 1px 0 rgba(255,255,255,.52);transition:transform .28s cubic-bezier(.2,1.6,.4,1),box-shadow .28s ease,filter .28s ease}
+.experience-future-item .experience-contact-link.legendary-contact-link:before{content:"";position:absolute;z-index:0;top:-75%;left:-65%;width:38%;height:250%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.95) 48%,rgba(255,255,255,.2) 62%,transparent);animation:legendaryButtonGlint 3.4s ease-in-out infinite;pointer-events:none}
+.experience-future-item .experience-contact-link.legendary-contact-link>*{position:relative;z-index:1}
+.experience-future-item .experience-contact-link.legendary-contact-link:hover{transform:translateY(-3px) scale(1.055);box-shadow:0 0 0 3px rgba(56,189,248,.2),0 13px 29px rgba(2,132,199,.4),0 0 26px rgba(34,211,238,.34),inset 0 1px 0 rgba(255,255,255,.65);filter:saturate(1.12) brightness(1.06)}
+@media(max-width:700px){
+  .experience-history-item:after{left:-23px;height:calc(100% + 28px)}
+  .experience-future-item{margin-top:29px !important}
+  .experience-future-marker{left:-31px;top:2px}
+  .experience-future-item .experience-contact-link.legendary-contact-link{min-height:45px;padding:10px 17px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .experience-future-item .experience-contact-link.legendary-contact-link:before{animation:none}
+}
+/* V19 — timeline typography and hierarchy aligned with About / Pendidikan */
+.experience-history.education-timeline{display:grid;gap:22px;margin:25px 0 0 8px;padding:0 0 0 25px;border-left:1px solid #c9def4 !important}
+.experience-history .experience-history-item, .experience-history .experience-future-item{position:relative;min-width:0;padding:0 !important}
+.experience-history .experience-history-item:after{content:none !important}
+.experience-history .experience-history-marker, .experience-history .experience-future-marker{position:absolute;left:-31px;top:4px;display:block;width:11px;height:11px;padding:0;border:2px solid #fff;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px #e0f0ff}
+.experience-history .experience-future-marker{background:#a8bfd9;box-shadow:0 0 0 5px #edf4fb}
+.experience-history .education-meta{gap:10px;margin-bottom:8px}
+.experience-history .education-level{font-size:9px;font-weight:900;letter-spacing:1.45px;color:#6b83a2}
+.experience-history .education-status, .experience-history .education-status-lulus{padding:5px 8px;border-radius:99px;font-size:9px;font-weight:850;letter-spacing:.8px}
+.experience-history .education-status{background:#e7f3ff;color:var(--blue)}
+.experience-history .education-status-lulus{background:#e7fff3;color:var(--green)}
+.experience-history .experience-role-title{margin:0 0 5px;font-size:19px;line-height:1.3;letter-spacing:-.4px;color:#0b2455}
+.experience-history .experience-history-item .education-major{margin:0 0 9px;font-size:13px;font-weight:750;color:#2873b9}
+.experience-history .experience-history-separator{color:#9aabc0}
+.experience-history .experience-duty-list{display:grid;gap:6px;margin:0 0 12px;padding-left:18px;color:#647995;font-size:12px;line-height:1.62}
+.experience-history .experience-duty-list strong{color:#243e60}
+.experience-history .experience-explore-link{display:inline-flex;align-items:center;gap:7px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#1768bd;font-size:12px;font-weight:750}
+.experience-history .experience-explore-link:hover{transform:translateX(3px)}
+.experience-history .experience-future-item .experience-role-title{max-width:540px;margin:0 0 14px;color:#0e1825;font-size:19px;line-height:1.35}
+.experience-history .experience-future-item .experience-contact-link.legendary-contact-link{min-height:43px;padding:10px 17px;font-size:12px;box-shadow:0 5px 14px rgba(2,132,199,.18),inset 0 1px 0 rgba(255,255,255,.55)}
+@media(max-width:700px){
+  .experience-history.education-timeline{gap:19px;margin:19px 0 0 8px;padding-left:22px}
+  .experience-history .experience-history-marker, .experience-history .experience-future-marker{left:-28px;top:4px}
+  .experience-history .experience-role-title, .experience-history .experience-future-item .experience-role-title{font-size:18px}
+  .experience-history .education-meta{gap:7px}
+  .experience-history .education-level, .experience-history .education-status, .experience-history .education-status-lulus{font-size:8px}
+  .experience-history .experience-duty-list{font-size:11px;gap:5px}
+}
+/* V19 — restrained shine treatment for the Contact page */
+.contact{position:relative;isolation:isolate;overflow:hidden}
+.contact:before{content:"";position:absolute;z-index:-1;inset:-35% auto auto -18%;width:68%;height:95%;border-radius:50%;background:radial-gradient(ellipse,rgba(91,206,255,.22),rgba(91,206,255,0) 68%);pointer-events:none;animation:contactGlowDrift 9s ease-in-out infinite alternate}
+.contact:after{content:"";position:absolute;z-index:-1;top:-35%;left:-45%;width:32%;height:175%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.09),rgba(255,255,255,.24),rgba(255,255,255,.07),transparent);pointer-events:none;animation:contactAmbientShine 8s ease-in-out infinite}
+.contact .page-inner{position:relative}
+.contact h2{position:relative;width:max-content;max-width:100%;text-shadow:0 2px 18px rgba(152,220,255,.12)}
+.contact-links a{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(220,242,255,.34);background:rgba(255,255,255,.10);backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:transform .25s ease,border-color .25s ease,background .25s ease,box-shadow .25s ease}
+.contact-links a:before{content:"";position:absolute;z-index:-1;top:-65%;left:-85%;width:42%;height:230%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);opacity:0;pointer-events:none}
+.contact-links a:hover{transform:translateY(-3px);border-color:rgba(180,231,255,.8);background:rgba(255,255,255,.17);box-shadow:0 9px 24px rgba(0,28,75,.18),inset 0 1px 0 rgba(255,255,255,.2)}
+.contact-links a:hover:before{opacity:1;animation:contactLinkShine 1s ease forwards}
+@keyframes contactGlowDrift{
+  from{transform:translate3d(0,0,0) scale(.96);opacity:.72}
+  to{transform:translate3d(22%,12%,0) scale(1.08);opacity:1}
+}
+@keyframes contactAmbientShine{
+  0%,62%{left:-48%;opacity:0}
+  70%{opacity:1}
+  88%,100%{left:125%;opacity:0}
+}
+@keyframes contactLinkShine{
+  from{left:-85%}
+  to{left:145%}
+}
+@media(prefers-reduced-motion:reduce){
+  .contact:before, .contact:after{animation:none}
+  .contact-links a, .contact-links a:before{transition:none;animation:none}
+}
+.experience-open-to-work{margin: 7px 0 16px;color: #647b96;font-size: 13px;line-height: 1.6;font-weight: 500}
+/* V11 — Skill subpage layout follows the About / Pengalaman visual language. */
+#about-skill .toolkit-page{--tk-img:clamp(65px,10vh,85px);width:100%;margin:0;padding:4px 0 14px;display:flex;flex-direction:column;gap:0}
+#about-skill .toolkit-heading{width:100%;margin:0}
+#about-skill .toolkit-group{width:100%;padding:10px 0 12px;border-top:1px solid #dce7f3}
+#about-skill .toolkit-group h3{display:flex;align-items:center;gap:12px;margin:0 0 10px;color:#101a2d;font-size:12px;line-height:1.3;font-weight:900;letter-spacing:.45px}
+#about-skill .toolkit-items{width:100%;display:grid;align-items:start;justify-items:stretch;gap:12px}
+#about-skill .toolkit-items-warehouse{grid-template-columns:repeat(5,minmax(0,1fr))}
+#about-skill .toolkit-items-digital{grid-template-columns:repeat(7,minmax(0,1fr))}
+#about-skill .toolkit-items-mindset{grid-template-columns:repeat(3,minmax(0,1fr));justify-items:start;gap:22px}
+#about-skill .toolkit-item{position:relative;min-width:0;min-height:calc(var(--tk-img) + 42px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:0 5px 5px;color:#14213a;text-align:center;text-decoration:none;border:0;background:transparent;overflow:visible;transition:transform .2s ease}
+#about-skill .toolkit-item:hover, #about-skill .toolkit-item:focus-visible{transform:translateY(-2px);z-index:4}
+#about-skill .toolkit-item>img{display:block;width:calc(var(--tk-img)*1.12);height:var(--tk-img);object-fit:contain;margin:0 auto 1px;transform:scale(1.25);transform-origin:center center;transition:transform .2s ease}
+#about-skill .toolkit-items-digital .toolkit-item>img{width:calc(var(--tk-img)*.92);height:calc(var(--tk-img)*.88)}
+#about-skill .toolkit-items-mindset .toolkit-item{max-width:100%;flex-direction:row;align-items:flex-start;justify-content:flex-start;min-height:64px;gap:13px;text-align:left;padding:0 4px}
+#about-skill .toolkit-items-mindset .toolkit-item>img{flex:0 0 42px;width:42px;height:42px;margin:0}
+#about-skill .toolkit-item>span:not(.toolkit-tooltip){display:block;max-width:100%;color:#172033;font-size:12.5px;line-height:1.35;font-weight:750;overflow-wrap:anywhere}
+#about-skill .toolkit-items-mindset .toolkit-item>span:not(.toolkit-tooltip){font-size:13.5px;text-align:left;padding-top:2px}
+#about-skill .toolkit-tooltip{position:absolute;left:50%;bottom:calc(100% + 14px);top:auto;right:auto;width:min(320px,calc(100vw - 28px));box-sizing:border-box;padding:13px 16px;border:1px solid #d7e5f5;border-radius:12px;background:rgba(255,255,255,.98);box-shadow:0 12px 35px rgba(20,45,85,.16);color:#263b5a;text-align:left;white-space:normal;opacity:0;visibility:hidden;pointer-events:none;z-index:3000;transform:translate(calc(-50% + var(--tip-shift,0px)),6px);transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+#about-skill .toolkit-tooltip:after{content:"";position:absolute;left:calc(50% - var(--tip-shift,0px));bottom:-6px;width:10px;height:10px;background:#fff;border:solid #d7e5f5;border-width:0 1px 1px 0;transform:translateX(-50%) rotate(45deg)}
+#about-skill .toolkit-item.tip-below .toolkit-tooltip{top:calc(100% + 14px);bottom:auto;transform:translate(calc(-50% + var(--tip-shift,0px)),-6px)}
+#about-skill .toolkit-item.tip-below .toolkit-tooltip:after{top:-6px;bottom:auto;border-width:1px 0 0 1px}
+#about-skill .toolkit-tooltip strong{display:block;margin-bottom:4px;color:#102b55;font-size:13px}
+#about-skill .toolkit-tooltip small{display:block;font-size:12.5px;line-height:1.5}
+#about-skill .toolkit-item:hover .toolkit-tooltip, #about-skill .toolkit-item:focus-visible .toolkit-tooltip{opacity:1;visibility:visible;transform:translate(calc(-50% + var(--tip-shift,0px)),0)}
+@media(max-width:760px){
+  #about-skill .toolkit-page{--tk-img:60px;width:100%;padding:7px 3px 18px}
+  #about-skill .toolkit-items{gap:8px}
+  #about-skill .toolkit-items-warehouse{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #about-skill .toolkit-items-digital{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #about-skill .toolkit-items-mindset{grid-template-columns:1fr;gap:10px}
+  #about-skill .toolkit-item{min-height:88px;padding-inline:2px}
+  #about-skill .toolkit-items-mindset .toolkit-item{min-height:40px}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <a class="brand" href="#home"><div class="logo">IA</div><div><strong>Ivan Adi Prayoga</strong><small>OPERATIONS PORTFOLIO</small></div></a>
+  <nav id="nav">
+    <a href="#home" class="active">Home</a>
+    <a href="#tentang">Tentang</a>
+    <a href="#pengalaman">Pengalaman</a>
+    <a href="#proyek">Proyek</a>
+    <a href="#skill">Skill</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+  <button class="cv" id="cvBtn" type="button">↓ &nbsp; Download CV</button>
+  <button class="menu" id="menuBtn" type="button" aria-label="Buka menu" aria-controls="nav" aria-expanded="false">☰</button>
+</header>
+
+<main id="pages">
+
+<!-- ===== Home ===== -->
+<section class="page home" id="home">
+  <div class="page-inner home-grid">
+    <div>
+      <div class="eyebrow">Operations Excellence Portfolio</div>
+      <h1>Hello, I’m<br><span>Ivan Adi Prayoga</span></h1>
+      <p class="role">An Operations Professional</p>
+      <p class="lead">Berfokus pada operasional warehouse, pengelolaan persediaan, dan perbaikan proses berbasis data untuk mendukung pekerjaan yang lebih efisien dan akurat.</p>
+      <div class="btnrow">
+        <a class="primary" href="#pengalaman">Lihat Pengalaman →</a>
+        <button class="secondary" id="introBtn" type="button">▷ &nbsp; Video Profil</button>
+      </div>
+    </div>
+    <div class="home-art">
+      <div class="art-ribbon"></div>
+      <div class="abstract-person"></div>
+      <div class="art-chip">CORE FOCUS<br><span>Warehouse · Process · Data</span></div>
+    </div>
+  </div>
+  <div class="scrollhint">SCROLL UNTUK MELANJUTKAN &nbsp; ↓</div>
+</section>
+
+<!-- ===== Tentang (4 subhalaman) ===== -->
+<section class="page about-page" id="tentang">
+  <div class="about-wrap">
+<div class="about-tabs about-tabs-pill" id="aboutTabs" aria-label="Navigasi halaman Tentang">
+      <a class="active" href="#about-profil">PROFIL</a>
+      <a href="#about-pendidikan">PENDIDIKAN</a>
+      <a href="#about-pengalaman">PENGALAMAN</a>
+      <a href="#about-skill">SKILL</a>
+    </div>
+
+    <div class="about-subpages" id="aboutSubpages">
+
+      <!-- Profil -->
+      <section class="about-subpage" id="about-profil">
+        <div class="about-grid">
+          <article class="about-article">
+            <h2 class="about-profile-title">IVAN ADI <span>PRAYOGA</span></h2>
+            <p class="about-lead">Berpengalaman selama <strong>3 tahun 11 bulan</strong> dalam berbagai aktivitas operasional warehouse, meliputi <strong>receiving, put away, inventory control, dan picking</strong>. Memiliki pemahaman mengenai alur pergerakan material serta penggunaan <strong>SAP, Warehouse Management System (WMS), dan Microsoft Excel</strong> untuk mendukung pencatatan transaksi, pemantauan persediaan, dan menjaga akurasi data stok serta ketertelusuran material (<em>traceability</em>). Berpengalaman dalam pelaksanaan <strong>stock opname dan cycle counting</strong> secara berkala, serta berkontribusi dalam inisiatif <strong>continuous improvement</strong> untuk meningkatkan efisiensi dan efektivitas proses operasional warehouse.</p>
+
+            <div class="competency-heading"><h3 class="about-heading">Kompetensi Utama</h3><span aria-hidden="true"></span></div>
+            <div class="profile-competencies">
+              <div class="competency-item">
+                <div class="competency-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 5-9-5Z"/><path d="M3 7v10l9 4 9-4V7M12 12v9M7.5 5 16.5 10M7 12v3l3 1.5"/></svg></div>
+                <div><h4>Warehouse Operations</h4><p>Receiving, put away, stock keeping, dan preparation / picking.</p></div>
+              </div>
+              <div class="competency-item">
+                <div class="competency-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/><path d="M5 5h4v4H5zM15 5h4v4h-4zM5 15h4v4H5zM15 15h4v4h-4z"/></svg></div>
+                <div><h4>Inventory Control</h4><p>Stock opname, cycle counting, dan pemantauan akurasi stok.</p></div>
+              </div>
+              <div class="competency-item">
+                <div class="competency-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="13" rx="1.5"/><path d="M8 21h8M12 16v5M6 7v5M8 7v5M10 7v5M13 7v5M15 7v5M18 7v5"/></svg></div>
+                <div><h4>WMS &amp; SAP</h4><p>Operasional sistem gudang dan pelacakan transaksi stok.</p></div>
+              </div>
+              <div class="competency-item">
+                <div class="competency-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 15h12l2 3H5l-3-3ZM5 15l1-5h7l2 5M8 10V7h4v3M16 13h3l3 3v2h-6"/><circle cx="7" cy="19" r="1.7"/><circle cx="18" cy="19" r="1.7"/><path d="M18 5v6M16 7h4"/></svg></div>
+                <div><h4>Material Handling</h4><p>Penggunaan forklift, hand pallet, dan trolley dalam aktivitas warehouse.</p></div>
+              </div>
+              <div class="competency-item">
+                <div class="competency-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20V11h4v9M10 20V5h4v15M17 20v-9h4v9M2 20h20"/><path d="m3 8 5-3 4 1 7-5M16 1h3v3"/></svg></div>
+                <div><h4>Excel &amp; Inventory Reporting</h4><p>Pengolahan data logistik, rekap selisih, dan otomasi laporan (formula &amp; VBA).</p></div>
+              </div>
+              <div class="competency-item">
+                <div class="competency-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/><path d="m9 12 2 2 4-4"/></svg></div>
+                <div><h4>Kaizen &amp; Process Improvement</h4><p>Perbaikan alur kerja, efisiensi proses, dan digitalisasi monitoring.</p></div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="profile-card">
+            <img class="profile-photo" src="pp.jpg" alt="Foto profil sementara">
+            <h3>IVAN ADI PRAYOGA</h3>
+            <div class="profile-meta">
+              <div class="meta-line"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span class="meta-label">Email</span><span class="meta-colon">:</span><span class="meta-value">ivanadiprayoga1@gmail.com</span></div>
+              <div class="meta-line"><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z"/><path d="M8.5 8.5c.5 2.5 2.5 4.5 5 5l1-1 2 1c-.3 1.2-1.3 2-2.5 1.8-3.5-.6-6.2-3.3-6.8-6.8C7 7.3 7.8 6.3 9 6l1 2-1.5.5Z"/></svg><span class="meta-label">WhatsApp</span><span class="meta-colon">:</span><span class="meta-value">0858-6596-1536</span></div>
+              <div class="meta-line"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span class="meta-label">Instagram</span><span class="meta-colon">:</span><span class="meta-value">@ivanadiprayoga</span></div>
+              <div class="meta-line"><svg viewBox="0 0 24 24"><path d="M5 9v10M5 5v.1M10 19v-6a4 4 0 0 1 8 0v6M10 9v10"/></svg><span class="meta-label">LinkedIn</span><span class="meta-colon">:</span><span class="meta-value">IVAN ADI PRAYOGA</span></div>
+              <div class="meta-line"><svg viewBox="0 0 24 24"><path d="M6.6 3.5 9.2 3l2 4.6-2 1.6a15 15 0 0 0 5.6 5.6l1.6-2 4.6 2-.5 2.6c-.3 1.5-1.7 2.5-3.2 2.3A17.5 17.5 0 0 1 4.3 6.7c-.2-1.5.8-2.9 2.3-3.2Z"/></svg><span class="meta-label">Telepon</span><span class="meta-colon">:</span><span class="meta-value">0858-6596-1536</span></div>
+            </div>
+            <div class="social-row">
+              <a href="mailto:ivanadiprayoga1@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a>
+              <a href="https://wa.me/6285865961536" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z"/><path d="M8.5 8.5c.5 2.5 2.5 4.5 5 5l1-1 2 1c-.3 1.2-1.3 2-2.5 1.8-3.5-.6-6.2-3.3-6.8-6.8C7 7.3 7.8 6.3 9 6l1 2-1.5.5Z"/></svg></a>
+              <a href="https://www.linkedin.com/in/ivan-adi-prayoga-warehouse/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M5 9v10M5 5v.1M10 19v-6a4 4 0 0 1 8 0v6M10 9v10"/></svg></a>
+              <a href="#" data-todo="Tambahkan tautan Instagram yang benar sebelum dipublikasikan." aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Pendidikan -->
+      <section class="about-subpage" id="about-pendidikan">
+        <div class="education-layout">
+          <article class="education-content">
+
+            <h2 class="about-page-title">Riwayat<br><span>Pendidikan</span></h2>
+            <p class="about-lead education-intro">Perjalanan pendidikan sebagai fondasi untuk memahami proses bisnis, pengelolaan sumber daya, dan pengembangan profesional.</p>
+            <div class="education-timeline">
+              <div class="education-item">
+                <div class="education-marker"></div>
+                <div class="education-details">
+                  <div class="education-meta"><span class="education-level">PENDIDIKAN TINGGI</span><span class="education-status">SEDANG DITEMPUH</span></div>
+                  <h3>Universitas Terbuka</h3>
+                  <p class="education-major">S1 · Manajemen</p>
+                  <p class="education-description">Mempelajari konsep manajemen untuk memperdalam pemahaman mengenai pengelolaan operasional warehouse, manajemen persediaan, dan rantai pasok. Selain itu, memperluas wawasan tentang perencanaan operasional, pengelolaan sumber daya, pengambilan keputusan, serta kepemimpinan dalam mendukung efektivitas dan produktivitas organisasi.</p>
+                </div>
+              </div>
+              <div class="education-item education-pending">
+                <div class="education-marker"></div>
+                <div class="education-details">
+                  <div class="education-meta"><span class="education-level">PENDIDIKAN MENENGAH</span><span class="education-status-lulus">LULUS</span></div>
+                  <h3>SMK Ma'arif NU 1 Ajibarang</h3>
+                  <p class="education-major">OTOMOTIF · Teknik Kendaraan Ringan Otomotif</p>
+                  <p class="education-description">Mempelajari dasar-dasar teknik kendaraan ringan otomotif, meliputi sistem mesin, kelistrikan kendaraan, pemeliharaan, serta pemeriksaan dan perbaikan komponen kendaraan. Pendidikan ini membangun pemahaman teknis, ketelitian, dan kemampuan pemecahan masalah melalui pembelajaran teori dan praktik.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+          <aside class="education-visual" aria-label="Ilustrasi pendidikan">
+            <img src="bgpendidikan.png" alt="Ilustrasi tumpukan buku dan topi wisuda berwarna biru">
+            <div class="education-focus">
+              <div class="education-focus-title"><span class="focus-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 1.5 8.2 12 13.4l8-4v5.4h1.5V8.7L12 3Zm-6.8 8.2v5.1c3.8 3.1 9.8 3.1 13.6 0v-5.1L12 14.6l-6.8-3.4Z"/></svg></span><strong>Fokus Pembelajaran</strong></div>
+              <div class="education-focus-list">
+                <div class="education-focus-item">Manajemen Operasional</div>
+                <div class="education-focus-item">Manajemen Persediaan</div>
+                <div class="education-focus-item">Supply Chain &amp; Logistik</div>
+                <div class="education-focus-item">Pengelolaan Sumber Daya</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Pengalaman -->
+      <section class="about-subpage" id="about-pengalaman">
+        <div class="education-layout experience-education-layout">
+          <article class="education-content experience-content">
+            <h2 class="about-page-title">Pengalaman <span>Profesional</span></h2>
+            <p class="about-lead education-intro">Jejak kontribusi operasional dan pengelolaan pergudangan berskala industri.</p>
+
+            <div class="experience-history education-timeline">
+              <div class="experience-history-item education-item">
+                <span class="experience-history-marker education-marker" aria-hidden="true"></span>
+                <div class="education-details">
+                  <div class="education-meta">
+                    <span class="education-level">PENGALAMAN PROFESIONAL</span>
+                    <span class="education-status-lulus">MARET 2026 — JANUARI 2027</span>
+                  </div>
+                  <h3 class="experience-role-title">Warehouse Operator</h3>
+                  <p class="education-major">PT Astra Honda Motor <span class="experience-history-separator">·</span> Operations</p>
+                  <ul class="experience-duty-list">
+                    <li><strong>Receiving:</strong> Penerimaan dan pemeriksaan kesesuaian barang masuk.</li>
+                    <li><strong>Stock Keeper:</strong> Pengelolaan, pemantauan, dan pengendalian persediaan.</li>
+                    <li><strong>Preparation:</strong> Penyiapan material untuk memenuhi kebutuhan produksi.</li>
+                  </ul>
+                  <a class="experience-explore-link" href="#pengalaman">Lihat Detail Pengalaman <span>→</span></a>
+                </div>
+              </div>
+
+              <div class="experience-future-item education-item education-pending">
+                <span class="experience-future-marker education-marker" aria-hidden="true"></span>
+                <div class="education-details">
+                  <div class="education-meta">
+                    <span class="education-level">LANGKAH BERIKUTNYA</span>
+                    <span class="education-status">MASA MENDATANG</span>
+                  </div>
+                  <h3 class="experience-role-title">Berminat mengisi posisi ini dengan nama perusahaan Anda?</h3>
+                  <p class="experience-open-to-work">Saya terbuka untuk peluang pekerjaan dan kolaborasi maupun kerjasama.</p>
+                  <a href="#kontak" class="experience-contact-link legendary-contact-link">
+                    <span class="contact-link-icon" aria-hidden="true">✉</span>
+                    <span>Hubungi Saya Sekarang</span>
+                    <span class="contact-link-arrow" aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+          <aside class="education-visual experience-visual" aria-label="Ilustrasi operasional warehouse">
+            <img class="section-asset experience-asset" src="pengalaman.png" alt="Ilustrasi warehouse, rak penyimpanan, forklift, barcode scanner, dan dashboard operasional" />
+            <div class="asset-ui-tag asset-ui-tag-top"><span class="asset-status-dot"></span> WAREHOUSE OPERATIONS</div>
+            <div class="asset-ui-tag asset-ui-tag-bottom"><span>↗</span> MATERIAL FLOW &amp; INVENTORY</div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Skill -->
+      <section class="about-subpage" id="about-skill">
+        <div class="toolkit-page">
+          <div class="toolkit-heading">
+            <h2 class="about-page-title">Kemampuan &amp; <span>Alat</span></h2>
+            <p class="about-lead education-intro">Sistem operasional pergudangan, otomasi teknis, dan pola pikir strategis untuk efisiensi rantai pasok.</p>
+          </div>
+          <section class="toolkit-group" aria-labelledby="toolkit-warehouse">
+            <h3 id="toolkit-warehouse">WAREHOUSE OPERATIONS</h3>
+            <div class="toolkit-items toolkit-items-warehouse">
+              <a class="toolkit-item" href="forklift.png" target="_blank" rel="noopener noreferrer" aria-label="Forklift — membuka gambar">
+                <img src="forklift.png" alt="Forklift" loading="lazy"><span>Forklift</span>
+                <span class="toolkit-tooltip"><strong>Forklift</strong><small>Peralatan material handling untuk memindahkan dan menata material di area warehouse.</small></span>
+              </a>
+              <a class="toolkit-item" href="HANDLIFT.png" target="_blank" rel="noopener noreferrer" aria-label="Hand Pallet — membuka gambar">
+                <img src="HANDLIFT.png" alt="Hand pallet" loading="lazy"><span>Hand Pallet</span>
+                <span class="toolkit-tooltip"><strong>Hand Pallet</strong><small>Peralatan bantu pemindahan pallet dan material dalam aktivitas operasional.</small></span>
+              </a>
+              <a class="toolkit-item" href="troli.png" target="_blank" rel="noopener noreferrer" aria-label="Trolley — membuka gambar">
+                <img src="troli.png" alt="Trolley" loading="lazy"><span>Trolley</span>
+                <span class="toolkit-tooltip"><strong>Trolley</strong><small>Alat bantu untuk memindahkan barang dan mendukung aliran material.</small></span>
+              </a>
+              <a class="toolkit-item" href="PDT.png" target="_blank" rel="noopener noreferrer" aria-label="PDT — membuka gambar">
+                <img src="PDT.png" alt="PDT" loading="lazy"><span>PDT</span>
+                <span class="toolkit-tooltip"><strong>PDT</strong><small>Perangkat untuk mendukung pemindaian barcode dan pencatatan transaksi material.</small></span>
+              </a>
+              <a class="toolkit-item" href="SCANNER.png" target="_blank" rel="noopener noreferrer" aria-label="Barcode Scanner — membuka gambar">
+                <img src="SCANNER.png" alt="Barcode scanner" loading="lazy"><span>Barcode Scanner</span>
+                <span class="toolkit-tooltip"><strong>Barcode Scanning</strong><small>Membantu identifikasi material dan pencatatan data secara lebih akurat.</small></span>
+              </a>
+            </div>
+          </section>
+
+          <section class="toolkit-group" aria-labelledby="toolkit-digital">
+            <h3 id="toolkit-digital">DIGITAL &amp; TECHNICAL TOOLS</h3>
+            <div class="toolkit-items toolkit-items-digital">
+              <a class="toolkit-item" href="excel.png" target="_blank" rel="noopener noreferrer" aria-label="Excel — membuka gambar">
+                <img src="excel.png" alt="Microsoft Excel" loading="lazy"><span>Excel</span>
+                <span class="toolkit-tooltip"><strong>Microsoft Excel</strong><small>Pengolahan dan analisis data menggunakan formula, Pivot Table, dan fungsi lookup.</small></span>
+              </a>
+              <a class="toolkit-item" href="sap.png" target="_blank" rel="noopener noreferrer" aria-label="SAP — membuka gambar">
+                <img src="sap.png" alt="SAP" loading="lazy"><span>SAP</span>
+                <span class="toolkit-tooltip"><strong>SAP</strong><small>Mendukung pencatatan transaksi material dan pemantauan persediaan warehouse.</small></span>
+              </a>
+              <a class="toolkit-item" href="mysql.png" target="_blank" rel="noopener noreferrer" aria-label="MySQL — membuka gambar">
+                <img src="mysql.png" alt="MySQL" loading="lazy"><span>MySQL</span>
+                <span class="toolkit-tooltip"><strong>MySQL</strong><small>Database relasional untuk menyimpan dan mengelola data.</small></span>
+              </a>
+              <a class="toolkit-item" href="HTML.png" target="_blank" rel="noopener noreferrer" aria-label="HTML — membuka gambar">
+                <img src="HTML.png" alt="HTML" loading="lazy"><span>HTML</span>
+                <span class="toolkit-tooltip"><strong>HTML</strong><small>Menyusun struktur dan konten halaman web.</small></span>
+              </a>
+              <a class="toolkit-item" href="CSS.png" target="_blank" rel="noopener noreferrer" aria-label="CSS — membuka gambar">
+                <img src="CSS.png" alt="CSS" loading="lazy"><span>CSS</span>
+                <span class="toolkit-tooltip"><strong>CSS</strong><small>Mengatur tampilan, tata letak, dan responsivitas antarmuka web.</small></span>
+              </a>
+              <a class="toolkit-item" href="javascript.png" target="_blank" rel="noopener noreferrer" aria-label="JavaScript — membuka gambar">
+                <img src="javascript.png" alt="JavaScript" loading="lazy"><span>JavaScript</span>
+                <span class="toolkit-tooltip"><strong>JavaScript</strong><small>Menambahkan interaksi dan perilaku dinamis pada halaman web.</small></span>
+              </a>
+              <a class="toolkit-item" href="blender.png" target="_blank" rel="noopener noreferrer" aria-label="Blender — membuka gambar">
+                <img src="blender.png" alt="Blender" loading="lazy"><span>Blender</span>
+                <span class="toolkit-tooltip"><strong>Blender</strong><small>Perangkat lunak pemodelan dan visualisasi 3D.</small></span>
+              </a>
+            </div>
+          </section>
+
+          <section class="toolkit-group" aria-labelledby="toolkit-mindset">
+            <h3 id="toolkit-mindset">CORE MINDSET &amp; SOFT SKILLS</h3>
+            <div class="toolkit-items toolkit-items-mindset">
+              <a class="toolkit-item" href="deepwork.png" target="_blank" rel="noopener noreferrer" aria-label="Deep Work — membuka gambar">
+                <img src="deepwork.png" alt="Deep Work" loading="lazy"><span>Deep Work</span>
+                <span class="toolkit-tooltip"><strong>Deep Work</strong><small>Menjaga fokus mendalam pada pekerjaan penting dengan mengelola distraksi.</small></span>
+              </a>
+              <a class="toolkit-item" href="metacognitive.png" target="_blank" rel="noopener noreferrer" aria-label="Metacognitive — membuka gambar">
+                <img src="metacognitive.png" alt="Metacognitive Thinking" loading="lazy"><span>Metacognitive</span>
+                <span class="toolkit-tooltip"><strong>Metacognitive Thinking</strong><small>Mengevaluasi proses berpikir dan menyesuaikan strategi saat belajar atau bekerja.</small></span>
+              </a>
+              <a class="toolkit-item" href="thinkagain.png" target="_blank" rel="noopener noreferrer" aria-label="Think Again — membuka gambar">
+                <img src="thinkagain.png" alt="Think Again" loading="lazy"><span>Think Again</span>
+                <span class="toolkit-tooltip"><strong>Think Again</strong><small>Membuka diri untuk meninjau ulang asumsi dan memperbaiki keputusan berdasarkan informasi baru.</small></span>
+              </a>
+            </div>
+          </section>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== Pengalaman ===== -->
+<section class="page experience" id="pengalaman">
+  <div class="page-inner">
+    <div class="section-head">
+      <div><div class="eyebrow">02 / Pengalaman</div><h2>Warehouse Operations</h2></div>
+      <p>Pilih area untuk melihat ringkasan tanggung jawab dan tools terkait. Isi ini masih perlu disesuaikan dengan aktivitas aktual.</p>
+    </div>
+    <div class="panel experience-box">
+      <div class="tabs" id="tabs">
+        <button class="tab active" type="button" data-key="receiving">Receiving</button>
+        <button class="tab" type="button" data-key="putaway">Put Away</button>
+        <button class="tab" type="button" data-key="stock">Stock Keeper</button>
+        <button class="tab" type="button" data-key="picking">Picking / Preparation</button>
+      </div>
+      <div class="exp-grid">
+        <div>
+          <div class="eyebrow">Operational Area</div>
+          <h3 id="expTitle">Receiving</h3>
+          <p id="expDesc"></p>
+          <div class="taskgrid" id="taskgrid"></div>
+        </div>
+        <div class="equipment">
+          <h4>Technology, Equipment &amp; Material Handling</h4>
+          <div class="equipment-list" id="equip"></div>
+          <p class="hint">Daftar tools dan equipment ditampilkan sebagai contoh; pertahankan hanya item yang benar-benar digunakan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Proyek ===== -->
+<section class="page projects" id="proyek">
+  <div class="page-inner">
+    <div class="section-head">
+      <div><div class="eyebrow">03 / Proyek</div><h2>Improvement Projects</h2></div>
+      <p>Bagian ini menampilkan kontribusi yang bisa diperiksa, bukan sekadar daftar job desk.</p>
+    </div>
+    <div class="project-grid">
+      <article class="panel project">
+        <div class="tag">Excel Automation</div>
+        <h3>Warehouse Inventory Data Automation</h3>
+        <p>Otomatisasi penyajian data inventory menggunakan Pivot Table dan VBA macro. Demo interaktif menggunakan dataset simulasi.</p>
+        <div class="metrics">
+          <span class="metric"><b>4 → 1 menit</b><br>Estimasi per siklus</span>
+          <span class="metric"><b>75%</b><br>Estimasi pengurangan waktu</span>
+        </div>
+        <button class="demo" type="button" data-demo="inventory">Buka Demo Interaktif →</button>
+      </article>
+      <article class="panel project">
+        <div class="tag">Item Identification</div>
+        <h3>Small Parts Identification</h3>
+        <p>Format identifikasi item menggunakan Part Name dan Part Number untuk membantu pencarian serta mengurangi kebingungan identifikasi.</p>
+        <div class="metrics">
+          <span class="metric"><b>Part Name</b><br>Identitas barang</span>
+          <span class="metric"><b>Part Number</b><br>Kode item</span>
+        </div>
+        <button class="demo" type="button" data-demo="parts">Buka Demo Interaktif →</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Skill ===== -->
+<section class="page skills" id="skill">
+  <div class="page-inner">
+    <div class="section-head">
+      <div><div class="eyebrow">04 / Skill</div><h2>Kompetensi Utama</h2></div>
+      <p>Kelompok kemampuan yang mendukung operasional, pengelolaan data, dan perbaikan proses.</p>
+    </div>
+    <div class="skillgrid">
+      <div class="panel skill"><h3>Warehouse Operations</h3><p>Receiving · Put Away · Stock Control · Picking / Preparation · Inventory Handling</p></div>
+      <div class="panel skill"><h3>Systems &amp; Data</h3><p>SAP / WMS · Microsoft Excel · Pivot Table · VBA · SQL dasar</p></div>
+      <div class="panel skill"><h3>Process Improvement</h3><p>Problem Solving · Standardization · Data Accuracy · Continuous Improvement</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Kontak ===== -->
+<section class="page contact" id="kontak">
+  <div class="page-inner">
+    <div class="eyebrow">05 / Kontak</div>
+    <h2>Mari Terhubung</h2>
+    <p>Terbuka untuk diskusi profesional dan peluang yang relevan dengan warehouse operations, inventory, dan process improvement.</p>
+    <div class="contact-links">
+      <a href="mailto:ivanadiprayoga1@gmail.com">✉ Email</a>
+      <a href="https://www.linkedin.com/in/ivan-adi-prayoga-warehouse/" target="_blank" rel="noopener noreferrer">in LinkedIn</a>
+      <a href="#home">↑ Kembali ke Home</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="dialog">
+    <div class="dialog-head"><h3 id="modalTitle">Demo Project</h3><button class="close" id="close" type="button" aria-label="Tutup">✕</button></div>
+    <div class="dialog-body" id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- Helpers ---------- */
+const $ = (id) => document.getElementById(id);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+function toast(message) {
+  const el = $("toast");
+  el.textContent = message;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2300);
+}
+
+/* ---------- Header & root navigation ---------- */
+const nav = $("nav");
+const menuBtn = $("menuBtn");
+const pages = $("pages");
+const sections = $$(".page");
+const navLinks = $$("a", nav);
+
+menuBtn.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open);
+});
+navLinks.forEach((a) => a.addEventListener("click", () => {
+  nav.classList.remove("open");
+  menuBtn.setAttribute("aria-expanded", "false");
+}));
+
+const rootObserver = new IntersectionObserver((entries) => {
+  entries.filter((e) => e.isIntersecting).forEach((e) => {
+    navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+  });
+}, { root: pages, threshold: 0.6 });
+sections.forEach((s) => rootObserver.observe(s));
+
+$("cvBtn").onclick = () => toast("Hubungkan tombol ini ke file CV PDF final.");
+$("introBtn").onclick = () => toast("Tambahkan video profil jika sudah tersedia.");
+$$("[data-todo]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); toast(a.dataset.todo); }));
+
+/* ---------- Pengalaman (tabs) ---------- */
+const experience = {
+  receiving: {
+    title: "Receiving",
+    desc: "Penerimaan dan pemeriksaan barang sebelum masuk ke proses penyimpanan.",
+    tasks: [
+      ["Penerimaan barang", "Menerima barang sesuai jadwal dan informasi penerimaan."],
+      ["Pemeriksaan kesesuaian", "Memeriksa identitas, kuantitas, dan kondisi barang."],
+      ["Pencocokan dokumen", "Mencocokkan barang dengan dokumen penerimaan."],
+      ["Pencatatan transaksi", "Mencatat atau memverifikasi transaksi penerimaan."],
+      ["Labeling & identifikasi", "Memastikan identitas item terbaca dan sesuai."],
+      ["Persiapan Put Away", "Menyiapkan barang untuk proses penyimpanan."],
+    ],
+    equip: ["SAP / WMS", "Excel", "Barcode Scanner", "Label Printer", "Hand Pallet", "Pallet"],
+  },
+  putaway: {
+    title: "Put Away",
+    desc: "Pemindahan barang dari area penerimaan ke lokasi penyimpanan yang ditentukan.",
+    tasks: [
+      ["Instruksi lokasi", "Memeriksa informasi lokasi penyimpanan."],
+      ["Pemindahan barang", "Memindahkan material sesuai prosedur."],
+      ["Penempatan barang", "Menempatkan barang pada lokasi yang ditentukan."],
+      ["Konfirmasi lokasi", "Memastikan lokasi sesuai catatan sistem."],
+    ],
+    equip: ["SAP / WMS", "Barcode Scanner", "Hand Pallet", "Pallet", "Rack"],
+  },
+  stock: {
+    title: "Stock Keeper",
+    desc: "Pengelolaan dan pemantauan persediaan untuk menjaga kesesuaian stok fisik dan data sistem.",
+    tasks: [
+      ["Monitoring stok", "Memantau ketersediaan dan pergerakan persediaan."],
+      ["Stock opname", "Melakukan pemeriksaan fisik dan rekonsiliasi stok."],
+      ["Analisis selisih", "Menelusuri perbedaan stok fisik dan sistem."],
+      ["Pelaporan persediaan", "Menyajikan informasi stok untuk operasional."],
+      ["Kontrol penyimpanan", "Mendukung kerapian dan ketertelusuran item."],
+    ],
+    equip: ["SAP / WMS", "Excel", "Pivot Table", "Barcode Scanner", "Label Printer"],
+  },
+  picking: {
+    title: "Picking / Preparation",
+    desc: "Pengambilan dan penyiapan barang sesuai permintaan atau picking list.",
+    tasks: [
+      ["Menerima order", "Memeriksa daftar order dan informasi item."],
+      ["Pengambilan barang", "Mengambil barang sesuai lokasi, kode, dan jumlah."],
+      ["Verifikasi item", "Memastikan item dan kuantitas sesuai."],
+      ["Staging", "Mengelompokkan barang sesuai order atau tujuan."],
+      ["Konfirmasi proses", "Memperbarui status proses sesuai prosedur."],
+    ],
+    equip: ["SAP / WMS", "Barcode Scanner", "Picking Bin", "Trolley", "Hand Pallet"],
+  },
+};
+
+function showExperience(key) {
+  const item = experience[key];
+  $("expTitle").textContent = item.title;
+  $("expDesc").textContent = item.desc;
+  $("taskgrid").innerHTML = item.tasks.map(([name, text]) => `<div class="task"><b>${name}</b><small>${text}</small></div>`).join("");
+  $("equip").innerHTML = item.equip.map((x) => `<span>${x}</span>`).join("");
+  $$(".tab").forEach((b) => b.classList.toggle("active", b.dataset.key === key));
+}
+$("tabs").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-key]");
+  if (btn) showExperience(btn.dataset.key);
+});
+showExperience("receiving");
+
+/* ---------- Demo modal ---------- */
+const modal = $("modal");
+const modalBody = $("modalBody");
+const demos = {
+  inventory: {
+    title: "Inventory Data Automation — Demo",
+    head: ["Part Number", "Part Name", "Supplier", "Stock SAP", "Stock Fisik"],
+    rows: [
+      ["A-1001", "Bearing 6204", "SUP-01", 120, 120],
+      ["A-1002", "Bolt M8", "SUP-02", 450, 448],
+      ["A-1003", "Washer M8", "SUP-02", 800, 800],
+      ["B-2040", "Oil Seal 35mm", "SUP-03", 75, 75],
+      ["B-2041", "Spring 12mm", "SUP-04", 210, 205],
+      ["C-3001", "Nut M10", "SUP-02", 600, 600],
+    ],
+    summary: (rows) => `${rows.filter((r) => r[3] !== r[4]).length} selisih`,
+  },
+  parts: {
+    title: "Small Parts Identification — Demo",
+    head: ["Part Number", "Part Name", "Kategori", "Lokasi"],
+    rows: [
+      ["BRG-6204", "Bearing 6204", "Small Parts", "Rak A-01"],
+      ["BLT-M8", "Bolt M8", "Small Parts", "Rak A-02"],
+      ["WSH-M8", "Washer M8", "Small Parts", "Rak A-03"],
+      ["OS-35", "Oil Seal 35mm", "Small Parts", "Rak B-01"],
+      ["SPR-12", "Spring 12mm", "Small Parts", "Rak B-02"],
+    ],
+    summary: (rows) => `${rows.length} item`,
+  },
+};
+
+const rowsHtml = (rows) => rows.map((r) => `<tr>${r.map((v) => `<td>${v}</td>`).join("")}</tr>`).join("");
+
+function openDemo(kind) {
+  const demo = demos[kind];
+  $("modalTitle").textContent = demo.title;
+  modalBody.innerHTML = `
+    <div class="sheet-tabs">
+      <button type="button" data-sheet="data">Data</button>
+      <button type="button" data-sheet="summary">Ringkasan</button>
+      <button type="button" data-sheet="info">Tentang</button>
+    </div>
+    <div id="sheet"></div>`;
+  const sheet = $("sheet");
+
+  const views = {
+    data() {
+      sheet.innerHTML = `
+        <div class="toolbar"><input id="find" placeholder="Cari nama atau kode item..."><button id="refresh" type="button">↻ Refresh</button></div>
+        <div class="tablewrap"><table>
+          <thead><tr>${demo.head.map((h) => `<th>${h}</th>`).join("")}</tr></thead>
+          <tbody id="tbody">${rowsHtml(demo.rows)}</tbody>
+        </table></div>
+        <p class="hint">Dataset simulasi untuk demonstrasi, bukan data perusahaan.</p>`;
+      const input = $("find");
+      input.addEventListener("input", () => {
+        const q = input.value.toLowerCase();
+        $("tbody").innerHTML = rowsHtml(demo.rows.filter((r) => r.join(" ").toLowerCase().includes(q)));
+      });
+      $("refresh").onclick = () => {
+        input.value = "";
+        input.dispatchEvent(new Event("input"));
+        toast("Data simulasi diperbarui");
+      };
+    },
+    summary() {
+      sheet.innerHTML = `<div class="factgrid">
+        <div class="fact"><b>${demo.rows.length} baris</b><small>Data simulasi</small></div>
+        <div class="fact"><b>${demo.summary(demo.rows)}</b><small>Ringkasan contoh</small></div>
+        <div class="fact"><b>Refresh</b><small>Simulasi pembaruan</small></div>
+      </div>`;
+    },
+    info() {
+      sheet.innerHTML = `<p class="sheet-about">Demo ini meniru pola interaksi spreadsheet: tab lembar kerja, pencarian, penyaringan data, dan refresh simulasi. Tidak terhubung ke SAP, WMS, atau file Excel asli.</p>`;
+    },
+  };
+
+  function render(view) {
+    $$("[data-sheet]", modalBody).forEach((b) => b.classList.toggle("active", b.dataset.sheet === view));
+    views[view]();
+  }
+  $$("[data-sheet]", modalBody).forEach((b) => (b.onclick = () => render(b.dataset.sheet)));
+  render("data");
+  modal.classList.add("open");
+}
+
+const closeModal = () => modal.classList.remove("open");
+$$("[data-demo]").forEach((b) => (b.onclick = () => openDemo(b.dataset.demo)));
+$("close").onclick = closeModal;
+modal.onclick = (e) => { if (e.target === modal) closeModal(); };
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+/* ---------- Unified wheel sequence: root pages + About subpages ---------- */
+const aboutScroller = $("aboutSubpages");
+const aboutSteps = $$(".about-subpage");
+const aboutTabLinks = $$("a", $("aboutTabs"));
+
+/* Urutan scroll yang diinginkan:
+   Home -> Tentang/Profil -> Tentang/Pendidikan -> Tentang/Pengalaman
+   -> Tentang/Skill -> Pengalaman -> Proyek -> Skill -> Kontak
+*/
+const scrollSequence = [
+  { root: "home" },
+  { root: "tentang", sub: 0 },
+  { root: "tentang", sub: 1 },
+  { root: "tentang", sub: 2 },
+  { root: "tentang", sub: 3 },
+  { root: "pengalaman" },
+  { root: "proyek" },
+  { root: "skill" },
+  { root: "kontak" }
+];
+let sequenceIndex = 0;
+
+/* ---------- About: tab, indikator, dan animasi subhalaman ---------- */
+const aboutTabsEl = $("aboutTabs");
+const tabIndicator = document.createElement("span");
+tabIndicator.className = "about-tab-indicator";
+tabIndicator.setAttribute("aria-hidden", "true");
+aboutTabsEl.appendChild(tabIndicator);
+
+let aboutStep = -1;
+let aboutMoving = false;
+let aboutMoveTimer;
+
+function moveTabIndicator(i, instant) {
+  const tab = aboutTabLinks[i];
+  if (!tab) return;
+  aboutTabsEl.classList.toggle("no-anim", instant);
+  tabIndicator.style.setProperty("--x", `${tab.offsetLeft}px`);
+  tabIndicator.style.setProperty("--w", `${tab.offsetWidth}px`);
+  if (instant) { void tabIndicator.offsetWidth; aboutTabsEl.classList.remove("no-anim"); }
+
+  /* Layar sempit: pastikan tab aktif tetap terlihat. */
+  const left = tab.offsetLeft - 12;
+  const right = tab.offsetLeft + tab.offsetWidth + 12;
+  if (left < aboutTabsEl.scrollLeft || right > aboutTabsEl.scrollLeft + aboutTabsEl.clientWidth) {
+    aboutTabsEl.scrollTo({ left: Math.max(0, left), behavior: instant ? "auto" : "smooth" });
+  }
+}
+
+function setAboutStep(i, instant = false) {
+  if (i === aboutStep && !instant) return;
+  aboutStep = i;
+  aboutTabLinks.forEach((a, n) => a.classList.toggle("active", n === i));
+  aboutSteps.forEach((s, n) => s.classList.toggle("is-active", n === i));
+  moveTabIndicator(i, instant);
+}
+
+/* Scroll programatik: status tab langsung ke tujuan (tidak berkedip melewati
+   subhalaman perantara), dan scroll-snap dimatikan sementara agar tidak berebut. */
+function endAboutMove() {
+  aboutMoving = false;
+  aboutScroller.classList.remove("is-moving");
+}
+function scrollAboutTo(i) {
+  setAboutStep(i);
+  const top = i * aboutScroller.clientHeight;
+  if (Math.abs(aboutScroller.scrollTop - top) < 2) return;
+  aboutMoving = true;
+  aboutScroller.classList.add("is-moving");
+  aboutScroller.scrollTo({ top, behavior: "smooth" });
+  clearTimeout(aboutMoveTimer);
+  aboutMoveTimer = setTimeout(endAboutMove, 1200);
+}
+aboutScroller.addEventListener("scrollend", () => { clearTimeout(aboutMoveTimer); endAboutMove(); });
+
+/* Geser manual (sentuh): ikuti subhalaman terdekat. Diabaikan saat animasi terprogram. */
+aboutScroller.addEventListener("scroll", () => {
+  if (aboutMoving) return;
+  const top = aboutScroller.getBoundingClientRect().top;
+  let best = 0, bestDist = Infinity;
+  aboutSteps.forEach((sub, i) => {
+    const distance = Math.abs(sub.getBoundingClientRect().top - top);
+    if (distance < bestDist) { bestDist = distance; best = i; }
+  });
+  setAboutStep(best);
+}, { passive: true });
+
+window.addEventListener("resize", () => moveTabIndicator(aboutStep, true));
+
+function goToSequence(index) {
+  sequenceIndex = Math.max(0, Math.min(scrollSequence.length - 1, index));
+  const destination = scrollSequence[sequenceIndex];
+  const root = $(destination.root);
+  if (!root) return;
+
+  pages.scrollTo({ top: root.offsetTop - pages.offsetTop, behavior: "smooth" });
+  if (destination.root === "tentang" && aboutSteps[destination.sub]) scrollAboutTo(destination.sub);
+}
+
+/* Klik tab About langsung menuju subpage yang dipilih. */
+aboutTabLinks.forEach((a, i) => a.addEventListener("click", (e) => {
+  e.preventDefault();
+  goToSequence(i + 1);
+}));
+
+/* Sinkronkan indeks ketika pengguna memakai menu/header atau tautan anchor lain. */
+const sequenceIndexByHash = {
+  "#home": 0, "#tentang": 1, "#about-profil": 1,
+  "#about-pendidikan": 2, "#about-pengalaman": 3, "#about-skill": 4,
+  "#pengalaman": 5, "#proyek": 6, "#skill": 7, "#kontak": 8
+};
+document.addEventListener("click", (e) => {
+  const link = e.target.closest('a[href^="#"]');
+  if (!link) return;
+  const targetIndex = sequenceIndexByHash[link.getAttribute("href")];
+  if (!Number.isInteger(targetIndex)) return;
+  sequenceIndex = targetIndex;
+  /* Tab About ditangani listener-nya sendiri agar tidak scroll dua kali. */
+  if (!link.closest("#aboutTabs") && targetIndex >= 1 && targetIndex <= 4) scrollAboutTo(targetIndex - 1);
+}, true);
+
+/* Satu gestur wheel = satu langkah. Kunci dilepas hanya setelah animasi selesai DAN
+   gestur baru dimulai (jeda antar event), sehingga inersia trackpad tidak melompati langkah. */
+const WHEEL_MIN_LOCK = 750;
+const WHEEL_IDLE_GAP = 120;
+let wheelLocked = false, wheelLockedAt = 0, wheelLastEvent = 0;
+pages.addEventListener("wheel", (e) => {
+  if (Math.abs(e.deltaY) < 8 || e.ctrlKey) return;
+  e.preventDefault();
+  const now = performance.now();
+  if (wheelLocked && now - wheelLockedAt > WHEEL_MIN_LOCK && now - wheelLastEvent > WHEEL_IDLE_GAP) wheelLocked = false;
+  wheelLastEvent = now;
+  if (wheelLocked) return;
+  wheelLocked = true;
+  wheelLockedAt = now;
+  goToSequence(sequenceIndex + (e.deltaY > 0 ? 1 : -1));
+}, { passive: false });
+
+/* Inisialisasi tanpa animasi */
+setAboutStep(0, true);
+aboutScroller.classList.add("is-ready");
+
+/* ---------- Toolkit: tooltip mengikuti posisi item ---------- */
+$$(".toolkit-item").forEach((item) => {
+  const tip = item.querySelector(".toolkit-tooltip");
+  if (!tip) return;
+  const place = () => {
+    const bounds = aboutScroller.getBoundingClientRect();
+    const rect = item.getBoundingClientRect();
+    const edge = 8;
+    item.classList.remove("tip-below");
+    tip.style.setProperty("--tip-shift", "0px");
+    const half = tip.offsetWidth / 2;
+    const center = rect.left + rect.width / 2;
+    const overflowLeft = bounds.left + edge - (center - half);
+    const overflowRight = center + half - (bounds.right - edge);
+    const shift = overflowLeft > 0 ? overflowLeft : overflowRight > 0 ? -overflowRight : 0;
+    tip.style.setProperty("--tip-shift", `${shift}px`);
+    const roomAbove = rect.top - bounds.top;
+    const roomBelow = bounds.bottom - rect.bottom;
+    item.classList.toggle("tip-below", roomAbove < tip.offsetHeight + 20 && roomBelow > roomAbove);
+  };
+  item.addEventListener("pointerenter", place);
+  item.addEventListener("focusin", place);
+});
+</script>
+</body>
+</html>
